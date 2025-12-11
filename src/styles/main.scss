@@ -1,0 +1,10 @@
+// src/styles/main.scss
+// 1. Abstracts (Variables, Mixins, Functions)
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins/mixins" as *;
+
+// 2. Base (Reset, Typography, Globals)
+@use "@/styles/base/index" as *;
+
+// 3. Themes (CSS Variables, Theme Config)
+@use "@/styles/themes/variables" as *;

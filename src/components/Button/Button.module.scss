@@ -1,0 +1,117 @@
+@use "@/styles/abstracts/variables" as vars;
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: vars.$medium;
+  font-family: inherit;
+  border: none;
+  border-radius: vars.$radius-sm;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+
+  // ─── Sizes ─────────────────────────────────────
+  &--sm {
+    height: vars.$button-height-sm;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: vars.$radius-sm;
+  }
+
+  &--md {
+    height: vars.$button-height-md;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+
+  &--lg {
+    height: vars.$button-height-lg;
+    padding: 0 28px;
+    font-size: 16px;
+    font-weight: vars.$semiBold;
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  // ─── Variants ───────────────────────────────────
+  &--primary {
+    background: vars.$primary;
+    color: vars.$gray-100;
+
+    &:hover {
+      box-shadow: vars.$primary-shadow;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3);
+    }
+  }
+
+  &--secondary {
+    background-color: var(--card);
+    color: vars.$primary;
+    border: 1.5px solid vars.$primary;
+    font-weight: vars.$semiBold;
+
+    &:hover {
+      border-color: vars.$primary-hover;
+      box-shadow: vars.$primary-shadow-hover;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background-color: rgba(24, 119, 242, 0.2);
+      transform: scale(0.98);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--text-color);
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  &--text {
+    background: transparent;
+    color: vars.$primary;
+    padding: 8px 12px;
+    border-radius: vars.$radius-sm;
+
+    &:hover {
+      background: rgba(24, 119, 242, 0.1);
+    }
+
+    &:active {
+      background: rgba(24, 119, 242, 0.2);
+    }
+  }
+
+  // ─── Disabled & Loading ────────────────────────
+  &:disabled,
+  &--loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none !important;
+    box-shadow: none !important;
+
+    &:hover {
+      background: inherit !important;
+      transform: none !important;
+    }
+  }
+}

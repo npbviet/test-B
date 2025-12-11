@@ -1,0 +1,40 @@
+// abstracts/mixins/_responsive.scss
+@use "../variables" as *;
+
+@mixin minWidth($min-width) {
+  @media only screen and (min-width: $min-width) {
+    @content;
+  }
+}
+
+@mixin maxWidth($max-width) {
+  @media only screen and (max-width: $max-width) {
+    @content;
+  }
+}
+
+// Responsive font between 2 sizes
+@mixin resFont($min-size, $max-size, $important: false) {
+  $base: #{$max-size}rem;
+
+  font-size: $base;
+  @if $important {
+    font-size: $base !important;
+  }
+
+  @include maxWidth($lg) {
+    $middle: calc(#{$max-size}rem - ((#{$max-size}rem - #{$min-size}rem)) / 2);
+    font-size: $middle;
+    @if $important {
+      font-size: $middle !important;
+    }
+  }
+
+  @include maxWidth($sm) {
+    $small: #{$min-size}rem;
+    font-size: $small;
+    @if $important {
+      font-size: $small !important;
+    }
+  }
+}

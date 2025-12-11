@@ -1,0 +1,185 @@
+@use "@/styles/abstracts/variables" as vars;
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border-radius: vars.$radius-md;
+  margin-bottom: 1rem;
+  position: fixed;
+  left: 50%;
+  bottom: 0%;
+  transform: translateX(-50%);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: vars.$transition;
+  min-height: 64px;
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* Vertical bar */
+.alert__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: vars.$secondary;
+}
+
+/* Icon */
+.alert__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: vars.$secondary;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+  }
+}
+
+/* Content */
+.alert__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0; // Allow text to wrap
+}
+
+.alert__title {
+  font-weight: vars.$semiBold;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.alert__message {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0.95;
+  margin: 0;
+
+  // If no title, make message larger
+  .alert__content:not(:has(.alert__title)) & {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Close button */
+.alert__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid vars.$secondary;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: vars.$transition;
+  padding: 0;
+  margin-left: auto;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background: rgba(23, 191, 99, 0.1);
+    border-color: vars.$secondary;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* SUCCESS */
+.alert--success {
+  .alert__bar {
+    background: vars.$secondary;
+  }
+
+  .alert__icon {
+    background: vars.$secondary;
+  }
+
+  .alert__close {
+    border-color: vars.$secondary;
+
+    &:hover {
+      background: rgba(23, 191, 99, 0.1);
+    }
+  }
+}
+
+/* DANGER */
+.alert--danger {
+  .alert__bar {
+    background: vars.$danger;
+  }
+
+  .alert__icon {
+    background: vars.$danger;
+  }
+
+  .alert__close {
+    border-color: vars.$danger;
+
+    &:hover {
+      background: rgba(224, 36, 94, 0.1);
+    }
+  }
+}
+
+/* WARNING */
+.alert--warning {
+  .alert__bar {
+    background: vars.$warning;
+  }
+
+  .alert__icon {
+    background: vars.$warning;
+  }
+
+  .alert__close {
+    border-color: vars.$warning;
+
+    &:hover {
+      background: rgba(245, 194, 66, 0.1);
+    }
+  }
+}
+
+/* INFO */
+.alert--info {
+  .alert__bar {
+    background: vars.$secondary;
+  }
+
+  .alert__icon {
+    background: vars.$secondary;
+  }
+
+  .alert__close {
+    border-color: vars.$secondary;
+
+    &:hover {
+      background: rgba(24, 119, 242, 0.1);
+    }
+  }
+}

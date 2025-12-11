@@ -1,0 +1,181 @@
+@use "@/styles/abstracts/variables" as vars;
+@use "@/styles/abstracts/mixins/mixins" as mixins;
+
+.create-post {
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem;
+  }
+
+  /* ─── HEADER ─── */
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid vars.$gray-200;
+  }
+
+  &__header-title {
+    font-size: 2.125rem;
+    font-weight: vars.$bold;
+    color: vars.$primary;
+    margin: 0 0 0.5rem 0;
+  }
+
+  &__header-text {
+    color: vars.$gray-600;
+    font-size: 1rem;
+    margin: 0;
+
+    strong {
+      color: var(--text-color);
+      font-weight: vars.$semiBold;
+    }
+  }
+
+  &__logout-btn {
+    background: transparent;
+    color: vars.$gray-600;
+    border: 1.5px solid vars.$gray-200;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: vars.$radius-md;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: vars.$gray-100;
+      border-color: vars.$gray-600;
+      color: vars.$gray-900;
+    }
+  }
+
+  /* ─── SECTION ─── */
+  // &__section {
+  //   &::before {
+  //     content: "";
+  //     display: block;
+  //     height: 1px;
+  //     width: 100%;
+  //     margin: 2rem 0;
+  //     background-color: vars.$gray-200;
+  //   }
+  // }
+
+  // &__content--title {
+  //   margin-bottom: 2rem;
+  // }
+  &__content--header,
+  &__image--header,
+  &__preview--header {
+    margin: 2rem 0;
+  }
+
+  &__content--title,
+  &__image--title,
+  &__preview--title {
+    margin-bottom: 1rem;
+    font-size: 28px;
+    font-weight: vars.$semiBold;
+    color: var(--text-color);
+  }
+
+  &__form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 20px;
+    font-weight: vars.$semiBold;
+    color: vars.$primary;
+  }
+
+  &__wrapper-title {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--placeholder);
+    border-radius: vars.$radius-sm;
+
+    &::placeholder {
+      color: vars.$gray-200;
+    }
+
+    &:hover {
+      border-color: vars.$primary;
+      background-color: var(--background);
+    }
+  }
+
+  &__input-title {
+    width: 100%;
+    border: none;
+    color: var(--text-color);
+    background-color: transparent;
+
+    &:hover {
+      border: none;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__result-link {
+    color: vars.$primary;
+  }
+
+  /* ─── ERROR MESSAGE ─── */
+  &__error {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 14px 16px;
+    border-radius: vars.$radius-md;
+    border-left: 4px solid #dc2626;
+    font-size: 14px;
+    margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+      content: "⚠️";
+    }
+  }
+
+  /* ─── ACTIONS BUTTONS ─── */
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── LOADING STATE ─── */
+  &__loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: vars.$gray-600;
+    font-size: 1.1rem;
+  }
+
+
+
+  // &__section {
+  //   margin: 2rem 0;
+  //   &--preview {
+  //     display: grid;
+  //     grid-template-columns: 1fr 1fr;
+  //     gap: 1.75rem;
+  //   }
+  // }
+}

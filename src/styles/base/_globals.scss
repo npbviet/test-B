@@ -1,0 +1,60 @@
+// src/styles/base/_globals.scss
+@use "../abstracts/variables" as *;
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: var(--background);
+  transition: background-color 0.3s, color 0.3s;
+
+  // --- BẮT ĐẦU PHẦN CHỈNH SCROLLBAR ---
+
+    // 1. Thiết lập độ rộng của thanh cuộn
+    &::-webkit-scrollbar {
+      width: 6px; // Đủ nhỏ để trông tinh tế
+      height: 6px;
+    }
+
+    // 2. Track (Rãnh trượt): Chỉnh transparent để mất "border/khung"
+    &::-webkit-scrollbar-track {
+      background: transparent; 
+      border-radius: $radius-sm;
+    }
+
+    // 3. Thumb (Thanh kéo): Bo tròn và chỉnh màu
+    &::-webkit-scrollbar-thumb {
+      background-color: $gray-200; // Màu xám nhẹ (đổi thành biến màu của bạn)
+      border-radius: 10px; // Bo tròn 2 đầu
+      
+      // Hiệu ứng khi di chuột vào thanh cuộn
+      &:hover {
+        background-color: $gray-400; 
+      }
+    }
+
+    // Hỗ trợ Firefox (Firefox dùng cú pháp khác)
+    scrollbar-width: thin;
+    scrollbar-color: $gray-200 transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.text-primary {
+  color: $primary;
+}
+
+.text-danger {
+  color: $danger;
+}
+
+.shadow-md {
+  box-shadow: $shadow-md;
+}

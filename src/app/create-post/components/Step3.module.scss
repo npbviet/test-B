@@ -1,0 +1,26 @@
+@use "@/styles/abstracts/variables" as vars;
+
+.preview-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__header {
+    padding: 2rem;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: vars.$bold;
+    color: var(--text-color);
+  }
+
+  // &__loading {
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+  //   width: 100%;
+  //   min-height: 200px;
+  //   color: #666;
+  // }
+}

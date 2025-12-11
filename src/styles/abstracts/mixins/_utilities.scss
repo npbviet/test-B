@@ -1,0 +1,72 @@
+// abstracts/mixins/_utilities.scss
+
+// Reset UL
+@mixin ulReset {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+
+// Break long text
+@mixin breakText {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+// Limit text lines
+@mixin limitLine($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Aspect ratio
+@mixin aspectRatio($ratio: 16/9) {
+  height: 0;
+  padding-bottom: calc(100% / $ratio);
+
+  @supports (aspect-ratio: 1) {
+    aspect-ratio: $ratio;
+    height: auto;
+    padding-bottom: 0;
+  }
+}
+
+// Delay animation for nth-child
+@mixin delay($rule, $number, $value) {
+  @for $i from 1 through $number {
+    &:nth-child(#{$i}) {
+      -webkit-#{$rule}-delay: #{$i * $value};
+      #{$rule}-delay: #{$i * $value};
+    }
+  }
+}
+
+// Iconify SVG
+@mixin iconify($icon, $w, $h: auto) {
+  width: $w;
+  height: $h;
+  background-image: url("https://api.iconify.design/#{$icon}.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+// Iconify mask version
+@mixin iconify-mask($icon, $w, $h: auto, $color: currentColor) {
+  width: $w;
+  height: $h;
+  background-color: $color;
+  mask: url("https://api.iconify.design/#{$icon}.svg") no-repeat center;
+  mask-size: contain;
+  cursor: pointer;
+}
+
+// Universal transition
+@mixin transition {
+  transition: all 0.25s ease-in-out;
+}

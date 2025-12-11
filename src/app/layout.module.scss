@@ -1,0 +1,24 @@
+// @use "styles/abstracts/variables" as vars;
+@use "../styles/abstracts/variables.scss" as vars;
+
+/* Block: layout */
+
+/* Element: toggle button */
+.layout__toggle {
+  position: fixed !important;
+  top: 1rem;
+  right: 2.5rem;
+  z-index: 2;
+
+  // padding: 10px 20px;
+  // font-size: 16px;
+  // font-weight: vars.$semiBold;
+
+  // border-radius: vars.$radius-md;
+  // border: 2px solid vars.$primary;
+  // background: transparent;
+  // color: vars.$primary;
+
+  cursor: pointer;
+  transition: vars.$transition;
+}

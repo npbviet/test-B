@@ -1,0 +1,51 @@
+@use "@/styles/abstracts/variables" as vars;
+@use "@/styles/abstracts/mixins/mixins" as mixin;
+
+.login {
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  &__card {
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 2.75rem;
+    color: vars.$primary;
+    font-weight: vars.$bold;
+    margin-bottom: 1rem;
+  }
+
+  &__desc {
+    font-size: 1.125rem;
+    color: var(--text-color);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  &__error {
+    background: rgba(vars.$danger, 0.1);
+    color: vars.$danger;
+    padding: 12px;
+    border-radius: vars.$radius-md;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  &__warning {
+    color: vars.$danger;
+    font-size: 14px;
+  }
+
+  &__footer {
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+    color: var(--text-color);
+  }
+}

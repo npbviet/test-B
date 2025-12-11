@@ -1,0 +1,44 @@
+@use "@/styles/abstracts/variables" as vars;
+
+.textarea {
+  flex:1;
+  width: 102%;
+  padding-right: 0.5rem;
+  border: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: transparent;
+  resize: none; 
+  overflow-y: auto;
+  
+  &::placeholder {
+    color: var(--placeholder);
+  }
+  
+  &:focus {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+
+
+// width: 100%;
+// min-height: 100px;
+// padding: 0.875rem 1rem;
+
+// background: var(--card);
+// color: var(--foreground);
+
+// border: 1px solid vars.$gray-200;
+// border-radius: vars.$radius-md;
+
+// font-size: 16px;
+// line-height: 1.5;
+// transition: vars.$transition;

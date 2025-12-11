@@ -1,0 +1,15 @@
+@use "@/styles/abstracts/variables" as vars;
+
+.last-preview {
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+
+  &__ai-image {
+    display: flex;
+    gap: 0.5rem;
+    height: 5rem;
+  }
+}

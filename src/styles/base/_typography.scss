@@ -1,0 +1,59 @@
+// src/styles/base/_typography.scss
+@use "../abstracts/variables" as *;
+
+// Typography scale
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $bold;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  
+  @media (max-width: $sm) {
+    font-size: 2rem;
+  }
+}
+
+h2 {
+  font-size: 2rem;
+  
+  @media (max-width: $sm) {
+    font-size: 1.75rem;
+  }
+}
+
+h3 {
+  font-size: 1.5rem;
+  
+  @media (max-width: $sm) {
+    font-size: 1.25rem;
+  }
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+strong, b {
+  font-weight: $semiBold;
+}
+
+em, i {
+  font-style: italic;
+}
+
